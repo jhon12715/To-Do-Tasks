@@ -10,18 +10,19 @@
     <string name="second_fragment_label">Second Fragment</string>
     <string name="delete">Eliminar:</string>
     <string name="subtask_completed">Subtareas completadas:</string>
-    <string name="add_new_category">Añadir nueva categoría</string>
+    <string name="add_new_category">Nueva categoría</string>
     <string name="category">Categoría</string>
     <string name="btn_accept">Aceptar</string>
     <string name="btn_cancel">Cancelar</string>
-    <string name="date">Fecha</string>
+    <string name="date_form">Fecha:</string>
+    <string name="date">Fecha </string>
     <string name="priority">Prioridad</string>
     <string name="name">Nombre</string>
     <string name="tv_group_by">Agrupar por:</string>
     <string name="sort_by">Ordenar por:</string>
     <string name="tittle">Título</string>
-    <string name="new_tittle">Nuevo</string>
-    <string name="edit_tittle">Editar</string>
+    <string name="new_tittle">Nueva tarea</string>
+    <string name="edit_tittle">Editar tarea</string>
     <string name="edit_category">Editar Categoría</string>
     <string name="delete_category">Eliminar Categoría</string>
     <string name="group_and_sort">Agrupar y Ordenar</string>
@@ -41,7 +42,7 @@
 
     <string name="time_remaining_expired">Vencida</string>
     <string name="time_remaining_today">Hoy</string>
-    <string name="time_remaining_tomorrow">Vencidas</string>
+    <string name="time_remaining_tomorrow">Mañana</string>
     <string name="time_remaining">Quedan</string>
     <string name="time_remaining_days">días</string>
 
@@ -53,7 +54,7 @@
     <string name="order_asc_date">Reciente a antigua</string>
     <string name="btn_no_valid">No Valido</string>
     <string name="btn_valid">Valido</string>
-    <string name="add_subtask_tittle">Añadir Subtarea</string>
+    <string name="add_subtask_tittle">Nueva Subtarea</string>
     <string name="edit_subtask_text">Editar Subtarea</string>
 
     <string name="result_event_delete_category_success">La categoría se ha borrado correctamente</string>
@@ -84,4 +85,7 @@
     <string name="tv_filter_all">Mostrar todas</string>
     <string name="tv_filter_no_completed">Mostrar no completadas</string>
     <string name="tv_filter_completed">Mostrar completadas</string>
+    <string name="empty_state_tittle_task">No hay tareas</string>
+    <string name="empty_state_tittle_subtask">No hay subtareas</string>
+    <string name="empty_state_description">Regista aquí tus destellos de inspiración</string>
 </resources>
