@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr format="color" name="colorTaskCompletedColor"/>
+    <attr format="color" name="colorTaskCompletedBackground"/>
+    <attr format="color" name="colorTaskIsSelectedToDeleteColor"/>
+    <attr format="color" name="colorItemUnselectedColor"/>
+    <attr format="color" name="colorItemUnselectedBackgroundColor"/>
+    <attr format="color" name="cardItemsBackgroundColor"/>
+    <attr format="color" name="loadingBackgroundColor"/>
+</resources>
