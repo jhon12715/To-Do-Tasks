@@ -6,6 +6,6 @@ package com.example.todotasks.ui.model
  */
 
 sealed class TypeSubTaskListItem(){
-    data class SubTaskItem(val subTaskUI: SubTaskUI): TypeSubTaskListItem()
+    data class SubTaskItem(val subTaskUI: SubTaskUI, val isTheLast: Boolean): TypeSubTaskListItem()
     data class HeaderItem(val header: String): TypeSubTaskListItem()
 }
