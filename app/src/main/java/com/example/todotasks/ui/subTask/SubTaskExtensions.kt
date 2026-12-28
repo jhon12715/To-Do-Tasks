@@ -56,7 +56,8 @@ fun List<SubTaskUI>.applySubTaskFilterAndSort(
 
     return sorted.flatMap { (priority, subtasks) ->
         val header = TypeSubTaskListItem.HeaderItem(priority.name)
-        val items = subtasks.map { TypeSubTaskListItem.SubTaskItem(it) }
+        val latestItemId = subtasks.last().id
+        val items = subtasks.map { subTask ->  TypeSubTaskListItem.SubTaskItem(subTask, subTask.id == latestItemId) }
 
         listOf(header) + items
 

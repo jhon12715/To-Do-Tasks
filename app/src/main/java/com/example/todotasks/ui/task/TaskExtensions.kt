@@ -107,9 +107,11 @@ fun List<TaskUI>.applyTaskGroupByAndSorterBy(
 
     val sortedItem: Map<String, List<TaskUI>> = groupedItem.getListSorted()
 
-    val taskGroupedAndSortedItem: List<TypeTaskListItem> = sortedItem.flatMap { (clave, task) ->
+    val taskGroupedAndSortedItem: List<TypeTaskListItem> = sortedItem.flatMap { (clave, tasks) ->
+        val name = tasks.last().tittle
         val claveItem = TypeTaskListItem.HeaderItem(clave)
-        val taskItem = task.map { it.toTaskItem() }
+        val theLastItemId = tasks.last().id
+        val taskItem = tasks.map { task -> task.toTaskItem(theLastItemId == task.id) }
 
         listOf(claveItem) + taskItem
     }
@@ -118,8 +120,8 @@ fun List<TaskUI>.applyTaskGroupByAndSorterBy(
 
 }
 
-fun TaskUI.toTaskItem(): TypeTaskListItem.TaskItem {
-    return TypeTaskListItem.TaskItem(this)
+fun TaskUI.toTaskItem(isTheLast: Boolean): TypeTaskListItem.TaskItem {
+    return TypeTaskListItem.TaskItem(this, isTheLast)
 }
 
 fun List<TaskUI>.applyTaskFilterAndSort(filter: IsCompletedFilter): List<TaskUI> {
