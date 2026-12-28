@@ -14,6 +14,6 @@ sealed class TaskFormEvent {
     data class UpdateDateTaskForm(val dateForm: LocalDate?): TaskFormEvent()
     data class UpdateCategoryIdTaskForm(val categoryFormSelectedId: Long?): TaskFormEvent()
     data class UpdatePriorityTaskForm(val taskPriorityForm: TaskPriority): TaskFormEvent()
-    data object UpsertTaskForm: TaskFormEvent()
+    data object CommitForm: TaskFormEvent()
     data class OpeningForm(val task: TaskUI): TaskFormEvent()
 }
