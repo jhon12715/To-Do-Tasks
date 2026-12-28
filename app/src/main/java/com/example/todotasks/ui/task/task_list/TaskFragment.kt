@@ -1,7 +1,6 @@
 package com.example.todotasks.ui.task.task_list
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -48,6 +47,8 @@ class TaskFragment() : Fragment() {
     private val viewModel: TaskListViewModel by activityViewModels()
     private lateinit var rvAdapter: TaskListAdapter
     private var categoryId: Long = 0
+
+    private var lastScreenMode: ScreenMode = ScreenMode.LOADING
 
     private val callbacks: TaskItemCallbacks by lazy {
         TaskItemCallbacks(
@@ -119,6 +120,11 @@ class TaskFragment() : Fragment() {
 
                 launch {
                     viewModel.getTasksByCategory(categoryId).collect { tasks ->
+                        binding.includeViewEmptyState.root.visibility =
+                            if (tasks.isEmpty()) View.VISIBLE else View.GONE
+                        binding.rvTasks.visibility =
+                            if (tasks.isNotEmpty()) View.VISIBLE else View.GONE
+
                         rvAdapter.submitList(tasks)
 
                     }
@@ -128,8 +134,10 @@ class TaskFragment() : Fragment() {
                     viewModel.taskUIState.map { it.screenMode }
                         .distinctUntilChanged()
                         .collect { screenMode ->
-
-                            rvAdapter.updateScreenMode(screenMode)
+                            if(lastScreenMode != screenMode) {
+                                lastScreenMode = screenMode
+                                rvAdapter.updateScreenMode(screenMode)
+                            }
 
                         }
                 }
