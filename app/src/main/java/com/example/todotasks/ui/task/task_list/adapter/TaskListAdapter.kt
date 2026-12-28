@@ -22,7 +22,7 @@ class TaskListAdapter(
 
     fun updateScreenMode(newScreenMode: ScreenMode) {
         screenMode = newScreenMode
-        notifyItemRangeChanged(0, itemCount)
+        notifyItemRangeChanged(0, itemCount, TaskPayload.ScreenModeChange(newScreenMode))
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -47,16 +47,20 @@ class TaskListAdapter(
     override fun onBindViewHolder(
         holder: RecyclerView.ViewHolder, position: Int, payloads: MutableList<Any>) {
         val item = getItem(position)
-
-        if (item is TypeTaskListItem.TaskItem){
+        val latestPayload = payloads.lastOrNull()
+        if (item is TypeTaskListItem.TaskItem && latestPayload != null){
             val holderItem = holder as TaskViewHolder
-            when(val latestPayload = payloads.lastOrNull()){
-                is TaskPayload.TittleChange -> holderItem.renderTittle(latestPayload.newTittle)
-                is TaskPayload.IsCompletedChange -> holderItem.renderIsCompleted(latestPayload.newIsCompleted)
-                is TaskPayload.IsSelectedToDeleteChange -> holderItem.renderIsSelectedToDelete(latestPayload.newIsSelectedToDeleteChange)
-                is TaskPayload.DateChange -> holderItem.renderDate(latestPayload.newDate)
-                is TaskPayload.SubTaskCompletedChange -> holderItem.renderSubTasksCompleted(latestPayload.newSubTaskCompleted)
+            holderItem.updateItem(item.task)
+            when(val latestTaskPayload = latestPayload as TaskPayload){
+                is TaskPayload.TittleChange -> holderItem.renderTittle(latestTaskPayload.newTittle)
+                is TaskPayload.IsCompletedChange -> holderItem.renderIsCompleted(latestTaskPayload.newIsCompleted)
+                is TaskPayload.IsSelectedToDeleteChange -> holderItem.renderIsSelectedToDelete(latestTaskPayload.newIsSelectedToDeleteChange)
+                is TaskPayload.DateChange -> holderItem.renderDate(latestTaskPayload.newDate)
+                is TaskPayload.SubTaskCompletedChange -> holderItem.renderSubTasksCompleted(latestTaskPayload.newSubTaskCompleted)
+                is TaskPayload.ScreenModeChange -> holderItem.renderItemByByScreenMode(latestTaskPayload.newScreenMode)
+                is TaskPayload.IsTheLastChange -> holderItem.renderBgCard(latestTaskPayload.newIsTheLastChange)
             }
+            return
         }
 
         onBindViewHolder(holder, position)
@@ -70,7 +74,7 @@ class TaskListAdapter(
             }
 
             is TypeTaskListItem.TaskItem -> {
-                (holder as TaskViewHolder).render(item.task, screenMode, callbacks)
+                (holder as TaskViewHolder).render(item.task, item.isTheLast, screenMode, callbacks)
             }
         }
     }
