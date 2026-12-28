@@ -18,7 +18,6 @@ data class TaskFormState(
     val priority: TaskPriority = TaskPriority.NORMAL,
     val date: LocalDate? = null,
     val categoryId:Long? = null,
-    val isValid: Boolean = false,
     val isReady: Boolean = false,
     val availableCategories: List<CategoryUI> = emptyList()
 )
