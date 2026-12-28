@@ -32,7 +32,6 @@ import javax.inject.Inject
 @HiltViewModel
 class TaskFormViewModel @Inject constructor(
     private val upsertTaskUseCase: UpsertTaskUseCase,
-    private val taskExistsUseCase: TaskExistsUseCase,
     private val getAllCategoriesUseCase: GetAllCategoriesUseCase,
     private val stringProvider: StringProvider
 ) : ViewModel() {
@@ -52,7 +51,7 @@ class TaskFormViewModel @Inject constructor(
             is TaskFormEvent.UpdateDateTaskForm -> updateDateTaskForm(event.dateForm)
             is TaskFormEvent.UpdateCategoryIdTaskForm -> updateCategoryIdTaskSelectedForm(event.categoryFormSelectedId)
             is TaskFormEvent.UpdatePriorityTaskForm -> updatePriorityTaskForm(event.taskPriorityForm)
-            TaskFormEvent.UpsertTaskForm -> upsertTaskForm()
+            TaskFormEvent.CommitForm -> CommitForm()
             is TaskFormEvent.OpeningForm -> openingForm(event.task)
         }
     }
@@ -60,12 +59,7 @@ class TaskFormViewModel @Inject constructor(
     private fun updateNameTaskForm(nameTaskForm: String) {
 
         viewModelScope.launch {
-            _taskFormState.update {
-                it.copy(
-                    name = nameTaskForm,
-                    isValid = !taskExistsUseCase(nameTaskForm, taskFormState.value.id)
-                )
-            }
+            _taskFormState.update { it.copy(name = nameTaskForm) }
         }
 
 
@@ -83,7 +77,7 @@ class TaskFormViewModel @Inject constructor(
         _taskFormState.update { it.copy(priority = taskPriorityForm) }
     }
 
-    private fun upsertTaskForm() {
+    private fun CommitForm() {
 
         viewModelScope.launch {
             val newTask: Task = taskFormToTask()
@@ -99,14 +93,12 @@ class TaskFormViewModel @Inject constructor(
             }.first()
             originalTask = task
             _taskFormState.update {
-                println("item: $task")
                 TaskFormState(
                     id = task.id,
                     name = task.tittle,
                     priority = task.priority,
                     date = task.date,
                     categoryId = task.categoryId,
-                    isValid = task.tittle.isNotEmpty(),
                     isReady = true,
                     availableCategories = categories
                 )
