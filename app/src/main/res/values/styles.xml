@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ShapeAppearance.Fab.Base" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="shapeAppearance">@style/ShapeAppearance.MyApp.Fab.Circle</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MyApp.Fab.Circle</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.MyApp.Fab</item>
+    </style>
+
+    <style name="ThemeOverlay.MyApp.Fab" parent="">
+        <item name="colorContainer">?attr/colorPrimary</item>
+        <item name="colorOnContainer">?attr/colorOnPrimary</item>
+    </style>
+
+    <style name="ShapeAppearance.MyApp.Fab.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearance.MyApp.Fab.Secondary" parent="ShapeAppearance.Fab.Base">
+        <item name="colorContainer">?attr/colorPrimaryContainer</item>
+        <item name="colorOnContainer">?attr/colorOnPrimaryContainer</item>
+    </style>
+
+    <style name="ThemeOverlay.MyApp.Card.Items" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/md_theme_card_items_background</item>
+    </style>
+
+    <style name="ThemeOverlay.MyApp.Card.Header" parent="">
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ThemeOverlay.MyApp.Button.TittleText" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:textSize">@dimen/text_tittle_long</item>
+        <item name="android:textColor">@color/md_theme_on_surface</item>
+    </style>
+
+    <style name="ThemeOverlay.MyApp.Button.SubTittleText" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">@dimen/text_body_small</item>
+        <item name="android:textColor">@color/md_theme_on_surface_variant</item>
+    </style>
+
+    <style name="ThemeOverlay.MyApp.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="materialButtonStyle">@style/Widget.Material3.Button</item>
+        <item name="bottomSheetStyle">@style/Widget.MyApp.BottomSheet</item>
+    </style>
+
+    <style name="Widget.MyApp.BottomSheet"
+        parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/md_theme_background</item>
+    </style>
+
+    <style name="ThemeOverlay.MyApp.Button.Secondary" parent="ThemeOverlay.Material3.Button">
+        <item name="android:backgroundTint">?attr/colorSecondaryContainer</item>
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+    </style>
+</resources>
