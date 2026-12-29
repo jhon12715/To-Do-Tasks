@@ -14,8 +14,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.viewpager2.widget.MarginPageTransformer
 import com.example.todotasks.R
 import com.example.todotasks.databinding.ActivityTaskBinding
-import com.example.todotasks.domain.model.IsCompletedFilter
-import com.example.todotasks.ui.common.extensions.backgroundMoreWhite
 import com.example.todotasks.ui.common.string_resource.StringResource
 import com.example.todotasks.ui.model.CategoryUI
 import com.example.todotasks.ui.model.ScreenMode
@@ -66,17 +64,11 @@ class TaskActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityTaskBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        initUI()
         setListeners()
         setRvAdapter()
         setRvCategoriesAdapter()
         setFlows()
 
-
-    }
-
-    private fun initUI() {
-        binding.clParent.backgroundMoreWhite(0.9f)
     }
 
     private fun setListeners() {
@@ -107,8 +99,8 @@ class TaskActivity : AppCompatActivity() {
         tasksCollectionAdapter = TasksCollectionAdapter(this)
         binding.vpTasks.adapter = tasksCollectionAdapter
 
-        val pageMargin = resources.getDimensionPixelOffset(R.dimen.page_margin)
-        val offset = resources.getDimensionPixelOffset(R.dimen.off_margin)
+        val pageMargin = resources.getDimensionPixelOffset(R.dimen.margin_small)
+        val offset = resources.getDimensionPixelOffset(R.dimen.margin_small)
 
         binding.vpTasks.apply {
             // 1. Margen entre páginas
@@ -148,12 +140,22 @@ class TaskActivity : AppCompatActivity() {
                         .distinctUntilChanged()
                         .collect { screenMode ->
 
-                            binding.viewIsLoading.isVisible = screenMode == ScreenMode.LOADING
-                            val isVisibleIfIsDeleteMode =
-                                if (screenMode != ScreenMode.DELETE) View.GONE else View.VISIBLE
-                            binding.tvSelectedToDelete.visibility = isVisibleIfIsDeleteMode
-                            binding.ivDeleteTask.visibility = isVisibleIfIsDeleteMode
+                            setViewVisibilityByScreenMode(
+                                binding.viewIsLoading.root,
+                                screenMode,
+                                ScreenMode.LOADING)
 
+                            setViewVisibilityByScreenMode(
+                                binding.tvSelectedToDelete,
+                                screenMode,
+                                ScreenMode.DELETE
+                            )
+
+                            setViewVisibilityByScreenMode(
+                                binding.ivDeleteTask,
+                                screenMode,
+                                ScreenMode.DELETE
+                            )
                         }
                 }
 
@@ -198,6 +200,14 @@ class TaskActivity : AppCompatActivity() {
 
     }
 
+    private fun setViewVisibilityByScreenMode(
+        view: View,
+        screenMode: ScreenMode,
+        viewExistsScreenMode: ScreenMode
+    ) {
+        view.visibility = if (screenMode == viewExistsScreenMode) View.VISIBLE else View.GONE
+    }
+
     //PopupCategory
     private fun newCategory() {
         categoryForm = CategoryTaskSheet.newInstance(CategoryUI())
@@ -223,7 +233,6 @@ class TaskActivity : AppCompatActivity() {
     }
 
     private fun showToast(message: String) {
-        binding.pbLoading.visibility = View.GONE
         toast?.cancel()
         toast = Toast.makeText(applicationContext, message, Toast.LENGTH_LONG)
         toast?.show()
