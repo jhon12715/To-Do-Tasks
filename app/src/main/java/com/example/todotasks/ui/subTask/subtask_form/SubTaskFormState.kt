@@ -12,6 +12,5 @@ data class SubTaskFormState(
     val subTaskId: Long = 0,
     val nameSubTask: String = "",
     val prioritySubTask: TaskPriority = TaskPriority.NORMAL,
-    val isValid: Boolean = false,
     val isReady: Boolean = false
 )
