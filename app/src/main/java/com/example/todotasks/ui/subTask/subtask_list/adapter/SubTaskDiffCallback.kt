@@ -25,11 +25,12 @@ class SubTaskDiffCallback : DiffUtil.ItemCallback<TypeSubTaskListItem>() {
         newItem: TypeSubTaskListItem
     ): Boolean {
         return when {
-            oldItem is TypeSubTaskListItem.SubTaskItem && newItem is TypeSubTaskListItem.SubTaskItem ->
-                oldItem.subTaskUI == newItem.subTaskUI
 
             oldItem is TypeSubTaskListItem.HeaderItem && newItem is TypeSubTaskListItem.HeaderItem ->
                 oldItem.header == newItem.header
+
+            oldItem is TypeSubTaskListItem.SubTaskItem && newItem is TypeSubTaskListItem.SubTaskItem ->
+                oldItem == newItem
 
             else -> false
         }
@@ -43,13 +44,16 @@ class SubTaskDiffCallback : DiffUtil.ItemCallback<TypeSubTaskListItem>() {
 
             when {
                 oldItem.subTaskUI.tittle != newItem.subTaskUI.tittle ->
-                    PayloadSubtask.TittleSubTaskChange(newItem.subTaskUI.tittle)
+                    SubtaskPayload.TittleSubTaskChange(newItem.subTaskUI.tittle)
 
                 oldItem.subTaskUI.isCompleted != newItem.subTaskUI.isCompleted ->
-                    PayloadSubtask.IsCompletedSubTaskChange(newItem.subTaskUI.isCompleted)
+                    SubtaskPayload.IsCompletedSubTaskChange(newItem.subTaskUI.isCompleted)
 
                 oldItem.subTaskUI.isSelectedToDelete != newItem.subTaskUI.isSelectedToDelete ->
-                    PayloadSubtask.IsSelectedToDeleteSubTaskChange(newItem.subTaskUI.isSelectedToDelete)
+                    SubtaskPayload.IsSelectedToDeleteSubTaskChange(newItem.subTaskUI.isSelectedToDelete)
+
+                oldItem.isTheLast != newItem.isTheLast ->
+                    SubtaskPayload.IsTheLastChange(newItem.isTheLast)
 
                 else -> null
             }
