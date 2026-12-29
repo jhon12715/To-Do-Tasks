@@ -6,8 +6,7 @@ import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import com.example.todotasks.R
 import com.example.todotasks.databinding.DialogDeleteBinding
-import com.example.todotasks.ui.common.extensions.applyWindowApparence
-import com.example.todotasks.ui.common.extensions.backgroundMoreWhite
+import com.example.todotasks.ui.common.extensions.applyWindowAppearance
 
 /**
  * Project: To Do Tasks
@@ -29,11 +28,10 @@ open class DialogBaseCommitAction() : DialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        applyWindowApparence()
+        applyWindowAppearance()
     }
 
     open fun startUI() {
-        binding.clParent.backgroundMoreWhite(0.9f)
 
         binding.tvTittle.text = getString(R.string.dialog_commit_action_tittle)
         binding.tvMessage.text = getString(R.string.dialog_commit_action_message)
