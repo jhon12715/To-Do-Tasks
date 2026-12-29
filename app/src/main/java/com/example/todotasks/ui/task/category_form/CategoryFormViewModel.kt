@@ -53,8 +53,7 @@ class CategoryFormViewModel @Inject constructor(
         _categoryFormState.update {
             it.copy(
                 categoryIdForm = categoryUI.id,
-                nameCategoryForm = categoryUI.name,
-                isValid = categoryUI.name.isNotEmpty()
+                nameCategoryForm = categoryUI.name
             )
         }
     }
@@ -64,12 +63,7 @@ class CategoryFormViewModel @Inject constructor(
         viewModelScope.launch {
             _categoryFormState.update {
                 it.copy(
-                    nameCategoryForm = name,
-                    isValid = !categoryExistsUseCase(
-                        name,
-                        stringProvider.getStringResource(R.string.category_all),
-                        categoryFormState.value.categoryIdForm
-                    )
+                    nameCategoryForm = name
                 )
             }
         }
