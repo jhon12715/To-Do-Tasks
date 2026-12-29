@@ -7,11 +7,9 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
-import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -21,7 +19,7 @@ import com.example.todotasks.R
 import com.example.todotasks.databinding.DialogFormBinding
 import com.example.todotasks.domain.model.Task
 import com.example.todotasks.domain.model.TaskPriority
-import com.example.todotasks.ui.common.extensions.cardbackgroundMoreWhite
+import com.example.todotasks.ui.common.extensions.applyWindowAppearance
 import com.example.todotasks.ui.common.extensions.getParcelableCompat
 import com.example.todotasks.ui.common.extensions.hideKeyboard
 import com.example.todotasks.ui.common.extensions.setSettingsEditTextOfForm
@@ -29,7 +27,6 @@ import com.example.todotasks.ui.common.string_resource.StringProvider
 import com.example.todotasks.ui.common.string_resource.StringResource
 import com.example.todotasks.ui.model.TaskUI
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -38,7 +35,7 @@ import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class DialogTaskForm() : DialogFragment() {
+class DialogTaskForm : DialogFragment() {
 
     private var _binding: DialogFormBinding? = null
     private val binding get() = _binding!!
@@ -70,7 +67,7 @@ class DialogTaskForm() : DialogFragment() {
         super.onCreate(savedInstanceState)
 
         arguments?.run {
-            val task = getParcelableCompat<TaskUI>(TASK_ITEM) ?: TaskUI()
+            val task = getParcelableCompat(TASK_ITEM) ?: TaskUI()
             viewModel.onEvent(TaskFormEvent.OpeningForm(task))
         }
     }
@@ -96,13 +93,7 @@ class DialogTaskForm() : DialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        dialog?.window?.apply {
-            setBackgroundDrawableResource(com.example.todotasks.R.drawable.bg_dialog)
-            setLayout(
-                (resources.displayMetrics.widthPixels * 0.8).toInt(), // ancho 80%
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            )
-        }
+        applyWindowAppearance()
     }
 
     private fun initDownMenu() {
@@ -166,7 +157,6 @@ class DialogTaskForm() : DialogFragment() {
     }
 
     private fun initUI() {
-        binding.parent.cardbackgroundMoreWhite(0.9f)
         val tittleModeForm = if (taskForm.id == 0L) R.string.new_tittle else R.string.edit_tittle
         binding.tvTittle.text = getString(tittleModeForm)
         binding.tiedTaskName.setText(taskForm.name)
@@ -178,7 +168,7 @@ class DialogTaskForm() : DialogFragment() {
     private fun setListeners() = with(binding) {
 
         btnFinish.setOnClickListener {
-            viewModel.onEvent(TaskFormEvent.UpsertTaskForm)
+            viewModel.onEvent(TaskFormEvent.CommitForm)
         }
 
         ivDate.setOnClickListener { showDatePicker() }
@@ -233,8 +223,14 @@ class DialogTaskForm() : DialogFragment() {
                 launch {
                     viewModel.resultEvent.collect { resultEvent ->
                         val message = stringProvider.getResultEventResource(resultEvent)
-                        showToast(message)
-                        if (resultEvent.isSuccess) dismiss()
+
+                        if (resultEvent.isSuccess){
+                            showToast(message)
+                            binding.tilTaskName.error = ""
+                            dismiss()
+                        }else{
+                            binding.tilTaskName.error = message
+                        }
                     }
                 }
 
@@ -261,39 +257,6 @@ class DialogTaskForm() : DialogFragment() {
                             if (categories.isNotEmpty()) {
                                 initCategoryTaskDownMenu()
                             }
-                        }
-                }
-
-                launch {
-                    viewModel.taskFormState.map { it.isValid }
-                        .debounce { 100 }
-                        .distinctUntilChanged()
-                        .collect { isValid ->
-
-                            binding.btnFinish.isClickable = isValid
-
-
-                            if (isValid) {
-
-                                binding.btnFinish.text = getString(R.string.btn_valid)
-                                binding.btnFinish.setBackgroundColor(
-                                    ContextCompat.getColor(
-                                        requireContext(),
-                                        R.color.formValid
-                                    )
-                                )
-
-                            } else {
-
-                                binding.btnFinish.text = getString(R.string.btn_no_valid)
-                                binding.btnFinish.setBackgroundColor(
-                                    ContextCompat.getColor(
-                                        requireContext(),
-                                        R.color.formNotValid
-                                    )
-                                )
-                            }
-
                         }
                 }
             }
