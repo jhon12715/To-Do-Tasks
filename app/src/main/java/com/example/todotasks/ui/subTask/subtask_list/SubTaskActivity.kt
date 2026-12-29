@@ -13,9 +13,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.todotasks.R
 import com.example.todotasks.databinding.ActivitySubtaskBinding
-import com.example.todotasks.domain.model.IsCompletedFilter
 import com.example.todotasks.ui.subTask.DialogDeleteSubtaskCommit
-import com.example.todotasks.ui.common.extensions.backgroundMoreWhite
 import com.example.todotasks.ui.common.string_resource.StringResource
 import com.example.todotasks.ui.model.ScreenMode
 import com.example.todotasks.ui.more_vert.group_and_sort.GroupAndSortTaskSheet
@@ -83,7 +81,7 @@ class SubTaskActivity : AppCompatActivity() {
 
     private fun initUI(taskName: String) = with(binding) {
         tvTaskName.text = taskName
-        //clParent.backgroundMoreWhite(0.9f)
+        includeViewEmptyState.textView.text = getText(R.string.empty_state_tittle_subtask)
     }
 
     private fun setListeners() = with(binding) {
@@ -130,6 +128,10 @@ class SubTaskActivity : AppCompatActivity() {
                         .filterNotNull()
                         .distinctUntilChanged()
                         .collect { subTaskList ->
+                            binding.includeViewEmptyState.root.visibility =
+                                if (subTaskList.isEmpty()) View.VISIBLE else View.GONE
+                            binding.rvSubTasks.visibility =
+                                if (subTaskList.isNotEmpty()) View.VISIBLE else View.GONE
                             rvAdapter.submitList(subTaskList)
                         }
                 }
@@ -170,7 +172,7 @@ class SubTaskActivity : AppCompatActivity() {
                         .distinctUntilChanged()
                         .collect { screenMode ->
                             setViewVisibilityByScreenMode(
-                                binding.clLoading,
+                                binding.viewIsLoading.root,
                                 screenMode,
                                 ScreenMode.LOADING
                             )
