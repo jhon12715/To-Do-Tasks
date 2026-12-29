@@ -3,14 +3,16 @@ package com.example.todotasks.ui.task.adapter
 import android.view.View
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.todotasks.R
+import com.google.android.material.R as MaterialR
 import com.example.todotasks.databinding.ItemCategoryBinding
-import com.example.todotasks.ui.common.extensions.cardbackgroundMoreWhite
-import com.example.todotasks.ui.model.CategoryUI
 import com.example.todotasks.ui.model.TypeCategoryUI
+import com.google.android.material.color.MaterialColors
 
 class CategoriesViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
     private val binding = ItemCategoryBinding.bind(view)
+    private lateinit var item: TypeCategoryUI.CategoryItem
 
     fun render(
         item: TypeCategoryUI.CategoryItem,
@@ -18,25 +20,44 @@ class CategoriesViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         itemSelected: (Long, Int) -> Unit
     ) = with(binding) {
 
-            setUi(item)
-            setListeners(item, popupCategoryCallbacks, itemSelected)
+        this@CategoriesViewHolder.item = item
 
-        }
+        setUi()
+        setListeners(popupCategoryCallbacks, itemSelected)
 
-    private fun setUi(item: TypeCategoryUI.CategoryItem) = with(binding) {
+    }
 
-        cvCategory.apply {
-            if (!item.selected) {
-                cardbackgroundMoreWhite(0.5f)
-            } else {
-                cardbackgroundMoreWhite(0f)
-            }
-        }
+    private fun setUi() = with(binding) {
+
+        applyItemColor(item.selected)
         tvTaskCategory.text = item.category.name
     }
 
+    private fun applyItemColor(isSelected: Boolean) {
+
+        val view = binding.cvCategory
+
+        val textAttrColor =
+            if (isSelected) MaterialR.attr.colorOnPrimaryContainer else R.attr.colorItemUnselectedColor
+        val backgroundAttrColor =
+            if (isSelected) MaterialR.attr.colorPrimaryContainer else R.attr.colorItemUnselectedBackgroundColor
+
+        val textColor = MaterialColors.getColor(
+            view,
+            textAttrColor
+        )
+        val backgroundColor = MaterialColors.getColor(
+            view,
+            backgroundAttrColor
+        )
+
+        binding.tvTaskCategory.setTextColor(textColor)
+        binding.cvCategory.setCardBackgroundColor(backgroundColor)
+
+
+    }
+
     private fun setListeners(
-        item: TypeCategoryUI.CategoryItem,
         popupCategoryCallbacks: PopupCategoryCallbacks,
         itemSelected: (Long, Int) -> Unit
     ) =
@@ -51,8 +72,7 @@ class CategoriesViewHolder(view: View) : RecyclerView.ViewHolder(view) {
                 cvCategory.setOnLongClickListener {
                     setCategoryOnLongClickListener(
                         cvCategory,
-                        popupCategoryCallbacks,
-                        item.category
+                        popupCategoryCallbacks
                     )
                 }
             } else {
@@ -62,12 +82,10 @@ class CategoriesViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
     private fun setCategoryOnLongClickListener(
         cvCategory: CardView,
-        popupCategoryCallbacks: PopupCategoryCallbacks,
-        item: CategoryUI
+        popupCategoryCallbacks: PopupCategoryCallbacks
     ): Boolean {
-        PopupMenuCategory(binding.root.context).show(
-            cvCategory, popupCategoryCallbacks, item, layoutPosition
-        )
+        PopupMenuCategory(binding.root.context)
+            .show(cvCategory, popupCategoryCallbacks, item.category)
         return true
     }
 }
