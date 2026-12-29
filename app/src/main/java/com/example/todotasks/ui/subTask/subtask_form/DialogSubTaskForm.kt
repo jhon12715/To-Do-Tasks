@@ -19,13 +19,11 @@ import com.example.todotasks.R
 import com.example.todotasks.databinding.DialogFormBinding
 import com.example.todotasks.domain.model.SubTask
 import com.example.todotasks.domain.model.TaskPriority
-import com.example.todotasks.ui.common.extensions.applyWindowApparence
-import com.example.todotasks.ui.common.extensions.cardbackgroundMoreWhite
+import com.example.todotasks.ui.common.extensions.applyWindowAppearance
 import com.example.todotasks.ui.common.extensions.hideKeyboard
 import com.example.todotasks.ui.common.extensions.setSettingsEditTextOfForm
 import com.example.todotasks.ui.common.string_resource.StringResource
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -74,11 +72,10 @@ class DialogSubTaskForm() : DialogFragment() {
 
     override fun onStart() {
         super.onStart()
-        applyWindowApparence()
+       applyWindowAppearance()
     }
 
     private fun startUI() {
-        binding.parent.cardbackgroundMoreWhite(0.9f)
         val subTask = viewModel.subTaskFormState.value
         if (subTask.subTaskId == 0L) {
             binding.tvTittle.text = getString(R.string.add_subtask_tittle)
@@ -116,40 +113,6 @@ class DialogSubTaskForm() : DialogFragment() {
 
                         if (resultEvent.isSuccess) dismiss()
                     }
-                }
-
-
-                launch {
-                    viewModel.subTaskFormState.map { it.isValid }
-                        .debounce { 50 }
-                        .distinctUntilChanged()
-                        .collect { isValid ->
-
-                            binding.btnFinish.isClickable = isValid
-
-
-                            if (isValid) {
-
-                                binding.btnFinish.text = getString(R.string.btn_valid)
-                                binding.btnFinish.setBackgroundColor(
-                                    ContextCompat.getColor(
-                                        requireContext(),
-                                        R.color.formValid
-                                    )
-                                )
-
-                            } else {
-
-                                binding.btnFinish.text = getString(R.string.btn_no_valid)
-                                binding.btnFinish.setBackgroundColor(
-                                    ContextCompat.getColor(
-                                        requireContext(),
-                                        R.color.formNotValid
-                                    )
-                                )
-                            }
-
-                        }
                 }
 
                 launch {
