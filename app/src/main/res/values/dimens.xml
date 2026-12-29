@@ -1,7 +1,17 @@
 <resources>
-    <dimen name="fab_margin">16dp</dimen>
-    <dimen name="page_margin">4dp</dimen>
-    <dimen name="off_margin">8dp</dimen>
-    <dimen name="margin_lateral">16dp</dimen>
-    <dimen name="parent_padding">8dp</dimen>
+    <dimen name="margin_extra_small">4dp</dimen>
+    <dimen name="margin_small">8dp</dimen>
+    <dimen name="margin_base">12dp</dimen>
+    <dimen name="margin_medium">16dp</dimen>
+    <dimen name="margin_high">24dp</dimen>
+
+    <dimen name="padding_extra_small">4dp</dimen>
+    <dimen name="padding_small">8dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+    <dimen name="padding_high">24dp</dimen>
+
+    <dimen name="text_tittle_long">32sp</dimen>
+    <dimen name="text_tittle_medium">24sp</dimen>
+    <dimen name="text_body_medium">16sp</dimen>
+    <dimen name="text_body_small">14sp</dimen>
 </resources>
