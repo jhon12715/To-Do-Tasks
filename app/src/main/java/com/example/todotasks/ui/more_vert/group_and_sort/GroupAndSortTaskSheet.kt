@@ -1,12 +1,13 @@
 package com.example.todotasks.ui.more_vert.group_and_sort
 
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import androidx.core.content.ContextCompat
+import com.google.android.material.R as RAttr
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -19,6 +20,7 @@ import com.example.todotasks.domain.model.SortBySubTask
 import com.example.todotasks.domain.model.SortByTask
 import com.example.todotasks.domain.model.SortOrder
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.google.android.material.color.MaterialColors
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -138,15 +140,31 @@ class GroupAndSortTaskSheet : BottomSheetDialogFragment() {
             val btnsGroupBy = listOf(btnGBPriority, btnGBDate)
             val btnsOrderBy = listOf(btnOBTittle, btnOBPriority, btnOBDate)
 
-            val unselectedColor =
-                ContextCompat.getColor(this.root.context, R.color.btnUnselected)
+            val selectedTextColor =
+                MaterialColors.getColor(
+                    requireContext(),
+                    RAttr.attr.colorOnPrimaryContainer,
+                    Color.BLACK
+                )
             val selectedColor =
-                ContextCompat.getColor(this.root.context, R.color.btnSelected)
+                MaterialColors.getColor(
+                    requireContext(),
+                    RAttr.attr.colorPrimaryContainer,
+                    Color.BLACK
+                )
 
             val unSelectedTextColor =
-                ContextCompat.getColor(this.root.context, R.color.black)
-            val selectedTextColor =
-                ContextCompat.getColor(this.root.context, R.color.white)
+                MaterialColors.getColor(
+                    requireContext(),
+                    R.attr.colorItemUnselectedColor,
+                    Color.BLACK
+                )
+            val unselectedColor =
+                MaterialColors.getColor(
+                    requireContext(),
+                    R.attr.colorItemUnselectedBackgroundColor,
+                    Color.BLACK
+                )
 
             btnsGroupBy.forEach {
                 setBtnAttrib(it, unselectedColor, unSelectedTextColor)
