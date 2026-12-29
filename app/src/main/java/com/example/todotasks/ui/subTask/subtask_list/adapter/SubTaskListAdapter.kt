@@ -23,7 +23,7 @@ class SubTaskListAdapter(
 
     fun setScreenMode(newScreenMode: ScreenMode) {
         screenMode = newScreenMode
-        notifyItemRangeChanged(0, itemCount, PayloadSubtask.ScreenModeChanged(newScreenMode))
+        notifyItemRangeChanged(0, itemCount, SubtaskPayload.ScreenModeChange(newScreenMode))
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
@@ -60,18 +60,22 @@ class SubTaskListAdapter(
 
         val subTaskHolder = holder as SubTaskViewHolder
 
-        when (val latestPayloadSubtask = latestPayload as PayloadSubtask) {
+        subTaskHolder.updateItem(item.subTaskUI)
 
-            is PayloadSubtask.ScreenModeChanged -> {
-                val screenMode = latestPayloadSubtask.newScreenMode
+        when (val latestSubtaskPayload = latestPayload as SubtaskPayload) {
+
+            is SubtaskPayload.ScreenModeChange -> {
+                val screenMode = latestSubtaskPayload.newScreenMode
                 subTaskHolder.renderByScreenMode(screenMode)
             }
 
-            is PayloadSubtask.TittleSubTaskChange -> subTaskHolder.renderTittle(latestPayloadSubtask.newTittle)
+            is SubtaskPayload.TittleSubTaskChange -> subTaskHolder.renderTittle(latestSubtaskPayload.newTittle)
 
-            is PayloadSubtask.IsCompletedSubTaskChange -> subTaskHolder.renderIsCompleted(latestPayloadSubtask.newIsCompleted)
+            is SubtaskPayload.IsCompletedSubTaskChange -> subTaskHolder.renderIsCompleted(latestSubtaskPayload.newIsCompleted)
 
-            is PayloadSubtask.IsSelectedToDeleteSubTaskChange -> subTaskHolder.renderIsSelectedToDelete(latestPayloadSubtask.isSelectedToDelete)
+            is SubtaskPayload.IsSelectedToDeleteSubTaskChange -> subTaskHolder.renderIsSelectedToDelete(latestSubtaskPayload.isSelectedToDelete)
+
+            is SubtaskPayload.IsTheLastChange -> subTaskHolder.renderBgCard(latestSubtaskPayload.newIsTheLastChange)
         }
     }
 
@@ -81,7 +85,7 @@ class SubTaskListAdapter(
             is TypeSubTaskListItem.HeaderItem -> (holder as TaskHeaderViewHolder).render(item.header)
             is TypeSubTaskListItem.SubTaskItem -> {
                 (holder as SubTaskViewHolder).render(
-                    item.subTaskUI, screenMode, callbacks
+                    item.subTaskUI, item.isTheLast, screenMode, callbacks
                 )
             }
         }
