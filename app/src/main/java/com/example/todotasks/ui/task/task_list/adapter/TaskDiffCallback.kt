@@ -1,9 +1,7 @@
 package com.example.todotasks.ui.task.task_list.adapter
 
 import androidx.recyclerview.widget.DiffUtil
-import com.example.todotasks.ui.model.TaskUI
 import com.example.todotasks.ui.model.TypeTaskListItem
-import java.time.LocalDate
 
 class TaskDiffCallback : DiffUtil.ItemCallback<TypeTaskListItem>() {
     override fun areItemsTheSame(oldItem: TypeTaskListItem, newItem: TypeTaskListItem): Boolean {
@@ -28,7 +26,7 @@ class TaskDiffCallback : DiffUtil.ItemCallback<TypeTaskListItem>() {
                 oldItem.header == newItem.header
 
             oldItem is TypeTaskListItem.TaskItem && newItem is TypeTaskListItem.TaskItem ->
-                oldItem.task == newItem.task
+                oldItem == newItem
 
             else -> false
         }
@@ -52,18 +50,13 @@ class TaskDiffCallback : DiffUtil.ItemCallback<TypeTaskListItem>() {
                 oldItem.task.subTaskCompleted != newItem.task.subTaskCompleted ->
                     TaskPayload.SubTaskCompletedChange(newItem.task.subTaskCompleted)
 
+                oldItem.isTheLast != newItem.isTheLast ->
+                    TaskPayload.IsTheLastChange(newItem.isTheLast)
+
                 else -> null
             }
         } else {
             null
         }
     }
-}
-
-sealed class TaskPayload() {
-    data class TittleChange(val newTittle: String) : TaskPayload()
-    data class IsCompletedChange(val newIsCompleted: Boolean) : TaskPayload()
-    data class IsSelectedToDeleteChange(val newIsSelectedToDeleteChange: Boolean) : TaskPayload()
-    data class DateChange(val newDate: LocalDate?) : TaskPayload()
-    data class SubTaskCompletedChange(val newSubTaskCompleted: String) : TaskPayload()
 }
