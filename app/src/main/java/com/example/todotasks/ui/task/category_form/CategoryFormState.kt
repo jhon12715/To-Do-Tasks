@@ -6,4 +6,4 @@ package com.example.todotasks.ui.task.category_form
  */
 
 
-data class CategoryFormState(val categoryIdForm: Long = 0, val nameCategoryForm: String = "", val isValid: Boolean = false)
+data class CategoryFormState(val categoryIdForm: Long = 0, val nameCategoryForm: String = "")
