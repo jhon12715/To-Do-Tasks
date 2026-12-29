@@ -8,7 +8,7 @@ import androidx.fragment.app.DialogFragment
  * Created by: Jhon
  */
 
-fun DialogFragment.applyWindowApparence() {
+fun DialogFragment.applyWindowAppearance() {
     dialog?.window?.apply {
         setBackgroundDrawableResource(com.example.todotasks.R.drawable.bg_dialog)
         setLayout(
