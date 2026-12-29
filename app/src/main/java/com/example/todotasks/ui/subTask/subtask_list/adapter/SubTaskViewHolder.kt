@@ -1,9 +1,9 @@
 package com.example.todotasks.ui.subTask.subtask_list.adapter
 
-import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.graphics.Paint
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.example.todotasks.R
@@ -11,6 +11,8 @@ import com.example.todotasks.databinding.ItemBinding
 import com.example.todotasks.ui.model.ScreenMode
 import com.example.todotasks.ui.model.SubTaskUI
 import com.example.todotasks.ui.subTask.subtask_list.SubtaskItemCallbacks
+import com.google.android.material.color.MaterialColors
+import com.google.android.material.R as MaterialR
 
 class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
@@ -22,6 +24,7 @@ class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
     fun render(
         itemToRender: SubTaskUI,
+        isTheLast: Boolean,
         screenModeToViewHolder: ScreenMode,
         callbacksToViewHolder: SubtaskItemCallbacks
     ) {
@@ -33,6 +36,7 @@ class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         renderTittle(item.tittle)
         hideUnnecessaryUI()
         renderByScreenMode(screenMode)
+        renderBgCard(isTheLast)
 
     }
 
@@ -54,6 +58,15 @@ class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         }
     }
 
+    fun renderBgCard(isTheLast: Boolean) {
+        if (isTheLast) {
+            binding.clTaskItem.setBackgroundResource(R.drawable.bg_card_bottom)
+        } else {
+            binding.clTaskItem.setBackgroundResource(R.drawable.bg_card_middle)
+        }
+
+    }
+
     fun renderIsCompleted(newIsCompleted: Boolean) = with(binding.cbIsCompleted) {
         binding.cbIsCompleted.setOnCheckedChangeListener(null)
         isChecked = newIsCompleted
@@ -62,18 +75,19 @@ class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
         }
 
-        applyState(newIsCompleted)
+        applyItemState(newIsCompleted)
     }
 
-    fun renderIsSelectedToDelete(newIsSelectedToDelete: Boolean) = with(binding.cbIsSelectedToDelete) {
-        setOnCheckedChangeListener(null)
-        isChecked = newIsSelectedToDelete
-        setOnCheckedChangeListener { _, isChecked ->
+    fun renderIsSelectedToDelete(newIsSelectedToDelete: Boolean) =
+        with(binding.cbIsSelectedToDelete) {
+            setOnCheckedChangeListener(null)
+            isChecked = newIsSelectedToDelete
+            setOnCheckedChangeListener { _, isChecked ->
 
-            deleteModeCallback(isChecked)
+                deleteModeCallback(isChecked)
+            }
+
         }
-
-    }
 
     private fun changeScreenModeNormal() {
         binding.cbIsCompleted.isVisible = true
@@ -85,11 +99,36 @@ class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
 
     private fun setupClicksModeNormal() {
 
-        binding.cvTaskItem.setOnClickListener { callbacks.editSubTaskForm(item.id) }
-        binding.cvTaskItem.setOnLongClickListener {
+        binding.clTaskItem.setOnClickListener { callbacks.editSubTaskForm(item.id) }
+        binding.clTaskItem.setOnLongClickListener {
             callbacks.addSubTaskToDeleteList(item.id)
             true
         }
+        renderCheckBoxIsCompletedColor()
+    }
+
+    private fun renderCheckBoxIsCompletedColor(){
+        val checkedColor = MaterialColors.getColor(
+            binding.cbIsCompleted,
+            R.attr.colorTaskCompletedColor
+        )
+
+        val uncheckedColor = MaterialColors.getColor(
+            binding.cbIsCompleted,
+            MaterialR.attr.colorOnSurface
+        )
+
+        val states = arrayOf(
+            intArrayOf(android.R.attr.state_checked),
+            intArrayOf()
+        )
+
+        val colors = intArrayOf(
+            checkedColor,
+            uncheckedColor
+        )
+
+        binding.cbIsCompleted.buttonTintList = ColorStateList(states, colors)
     }
 
     private fun changeScreenModeDelete() {
@@ -97,12 +136,12 @@ class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         binding.cbIsCompleted.isVisible = false
         binding.cbIsSelectedToDelete.isVisible = true
 
-        applyOriginalState(binding.root.context)
+        applyItemState(false)
         renderIsSelectedToDelete(item.isSelectedToDelete)
         setupClicksModeDelete()
     }
 
-    private fun setupClicksModeDelete() = with(binding.cvTaskItem) {
+    private fun setupClicksModeDelete() = with(binding.clTaskItem) {
 
         setOnClickListener {
             val isChecked = !binding.cbIsSelectedToDelete.isChecked
@@ -114,7 +153,7 @@ class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         }
     }
 
-    private fun deleteModeCallback(isChecked: Boolean){
+    private fun deleteModeCallback(isChecked: Boolean) {
         if (isChecked) {
             callbacks.addSubTaskToDeleteList(item.id)
         } else {
@@ -122,34 +161,34 @@ class SubTaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         }
     }
 
-    private fun applyState(isCompleted: Boolean) {
-        val context = binding.root.context
+    private fun applyItemState(isCompleted: Boolean) = with(binding) {
+        var attrOnBackground: Int
+        var attrBackground: Int
+        var textFlags: Int
+
         if (isCompleted && screenMode == ScreenMode.NORMAL) {
-
-            applyCompletedState(context)
-
+            textFlags = tvTaskName.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+            attrOnBackground = R.attr.colorTaskCompletedColor
+            attrBackground = R.attr.colorTaskCompletedBackground
         } else {
-
-            applyOriginalState(context)
+            textFlags = tvTaskName.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+            attrOnBackground = MaterialR.attr.colorOnSurface
+            attrBackground = R.attr.cardItemsBackgroundColor
         }
+
+        val colorOnBackground =
+            MaterialColors.getColor(itemView.context, attrOnBackground, Color.BLACK)
+        val colorBackground =
+            MaterialColors.getColor(itemView.context, attrBackground, Color.BLACK)
+
+        tvTaskName.apply {
+            paintFlags = textFlags
+            setTextColor(colorOnBackground)
+        }
+        clTaskItem.backgroundTintList = ColorStateList.valueOf(colorBackground)
     }
 
-    private fun applyCompletedState(context: Context) = with(binding) {
-        tvTaskName.paintFlags =
-            tvTaskName.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-
-        cvTaskItem.setCardBackgroundColor(
-            ContextCompat.getColor(context, R.color.grey)
-        )
-    }
-
-    private fun applyOriginalState(context: Context) = with(binding) {
-
-        tvTaskName.paintFlags =
-            tvTaskName.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
-
-        cvTaskItem.setCardBackgroundColor(
-            ContextCompat.getColor(context, R.color.white)
-        )
+    fun updateItem(newItem: SubTaskUI){
+        item = newItem
     }
 }
