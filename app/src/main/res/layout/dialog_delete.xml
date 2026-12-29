@@ -5,26 +5,25 @@
     android:id="@+id/clParent"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:padding="@dimen/padding_medium">
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/tvTittle"
-        style="@style/TittleText"
+        style="@style/ThemeOverlay.MyApp.Button.TittleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/tvMessage"
-        style="@style/SubTittleText"
+        style="@style/ThemeOverlay.MyApp.Button.SubTittleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/margin_small"
         android:gravity="center"
-        android:text="TextView"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTittle" />
@@ -38,21 +37,20 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCancel"
-        style="@style/btnStyle"
+        style="@style/ThemeOverlay.MyApp.Button.Secondary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
+        android:layout_marginTop="@dimen/margin_small"
+        android:layout_marginEnd="@dimen/margin_small"
         android:text="@string/btn_cancel"
         app:layout_constraintEnd_toStartOf="@+id/glButtons"
         app:layout_constraintTop_toBottomOf="@+id/tvMessage" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAccept"
-        style="@style/btnStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="@dimen/margin_small"
         android:text="@string/btn_accept"
         app:layout_constraintStart_toStartOf="@+id/glButtons"
         app:layout_constraintTop_toTopOf="@+id/btnCancel" />
