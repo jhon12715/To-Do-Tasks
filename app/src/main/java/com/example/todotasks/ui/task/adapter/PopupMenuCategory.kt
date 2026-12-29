@@ -5,8 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupWindow
-import com.example.todotasks.databinding.PopupCustomBinding
-import com.example.todotasks.domain.model.Category
+import com.example.todotasks.databinding.PopupCategoryBinding
 import com.example.todotasks.ui.model.CategoryUI
 
 /**
@@ -16,7 +15,7 @@ import com.example.todotasks.ui.model.CategoryUI
 
 class PopupMenuCategory(context: Context) {
 
-    private val binding = PopupCustomBinding.inflate(LayoutInflater.from(context))
+    private val binding = PopupCategoryBinding.inflate(LayoutInflater.from(context))
 
     private val popup: PopupWindow = PopupWindow(
         binding.root,
@@ -30,8 +29,7 @@ class PopupMenuCategory(context: Context) {
     fun show(
         anchor: View,
         popupCategoryCallbacks: PopupCategoryCallbacks,
-        category: CategoryUI,
-        position: Int
+        category: CategoryUI
     ) {
 
         binding.tvEdit.setOnClickListener {
