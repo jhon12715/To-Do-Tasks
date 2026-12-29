@@ -6,8 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupWindow
 import com.example.todotasks.databinding.PopupMoreVertBinding
-import com.example.todotasks.ui.model.CategoryUI
-import com.example.todotasks.ui.task.adapter.PopupCategoryCallbacks
 
 /**
  * Project: To Do Tasks
@@ -31,12 +29,7 @@ class PopupMenuMoreVert (context: Context) {
         anchor: View,
         popupMoreVertCallbacks: PopupMoreVertCallbacks
     ) = with(binding) {
-        ivGroupAndFilter.setOnClickListener {
-            popupMoreVertCallbacks.groupAndOrder()
-            popup.dismiss()
-        }
-
-        tvGroupAndSort.setOnClickListener {
+        llGroupAndFilter.setOnClickListener {
             popupMoreVertCallbacks.groupAndOrder()
             popup.dismiss()
         }
