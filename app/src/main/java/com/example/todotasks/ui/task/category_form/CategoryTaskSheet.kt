@@ -115,33 +115,20 @@ class CategoryTaskSheet : BottomSheetDialogFragment() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.resultEvent.collect { resultEvent ->
+                    val message = stringProvider.getResultEventResource(resultEvent)
 
-                    showToast(stringProvider.getResultEventResource(resultEvent))
+                    binding.tilCategoryName.run {
+                        error = if (resultEvent.isSuccess) {
+                            showToast(message)
+                            ""
+                        } else {
+                            message
+                        }
+                    }
 
                     if (resultEvent.isSuccess) dismiss()
 
                 }
-            }
-        }
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.categoryFormState.map { it.isValid }
-                    .debounce { 100 }
-                    .distinctUntilChanged()
-                    .collect { isValid ->
-                        var color = ContextCompat.getColor(requireContext(), R.color.formValid)
-                        if (isValid) {
-                            binding.btnAccept.text = getString(R.string.btn_valid)
-                        } else {
-                            binding.btnAccept.text = getString(R.string.btn_no_valid)
-                            color = ContextCompat.getColor(requireContext(), R.color.formNotValid)
-                        }
-
-                        binding.btnAccept.isClickable = isValid
-                        binding.btnAccept.setBackgroundColor(color)
-
-                    }
             }
         }
     }
