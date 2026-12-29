@@ -30,7 +30,6 @@ import javax.inject.Inject
 @HiltViewModel
 class SubTaskFormViewModel @Inject constructor(
     private val repository: TaskRepository,
-    private val subTaskExistsUseCase: SubTaskExistsUseCase,
     private val upsertSubTaskUseCase: UpsertSubTaskUseCase
 ) : ViewModel() {
 
@@ -71,6 +70,15 @@ class SubTaskFormViewModel @Inject constructor(
         }
     }
 
+    private fun updateSubTaskName(name: String) {
+        viewModelScope.launch {
+            _subTaskFormState.update {
+                it.copy(nameSubTask = name)
+            }
+        }
+
+    }
+
     private fun setInitialValueInSubTaskForm() {
         _subTaskFormState.update {
             SubTaskFormState(
@@ -78,27 +86,9 @@ class SubTaskFormViewModel @Inject constructor(
                 subTaskId = originalSubTask.id,
                 nameSubTask = originalSubTask.tittle,
                 prioritySubTask = originalSubTask.priority,
-                isValid = originalSubTask.id != 0L,
                 isReady = true
             )
         }
-    }
-
-    private fun updateSubTaskName(name: String) {
-        val subTaskForm = _subTaskFormState.value
-        viewModelScope.launch {
-            _subTaskFormState.update {
-                it.copy(
-                    nameSubTask = name,
-                    isValid = !subTaskExistsUseCase(
-                        name,
-                        subTaskForm.subTaskId,
-                        subTaskForm.taskId
-                    )
-                )
-            }
-        }
-
     }
 
     private fun updateSubTaskPriority(priority: TaskPriority) {
